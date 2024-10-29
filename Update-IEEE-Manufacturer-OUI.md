@@ -7,3 +7,13 @@
    DELETE FROM "manufacturer";
    COPY "manufacturer" ("company", "abbrev", "base", "bits", "first", "last", "range") FROM STDIN;
    ```  
+
+1. Download from here: https://www.iana.org/assignments/enterprise-numbers.txt
+1. Run `netdisco:bin/ieee-enterprise-import`
+1. Dump the data: `pg_dump -Fp -axO -t enterprise snapshots > ~/tmp/enterprise.sql`
+1. Delete cruft at top and bottom of the data.
+1. Add the following header:
+   ```
+   DELETE FROM "enterprise";
+   COPY "enterprise" ("enterprise_number", "organization") FROM STDIN;
+   ```  
